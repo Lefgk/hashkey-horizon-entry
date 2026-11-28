@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MandateVault · on-chain spending limits for HSP agent payments</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◈</span> MandateVault <small>for HSP</small></div>
+  <nav>
+    <a href="#demo">Live demo</a>
+    <a href="#how">How it works</a>
+    <a href="#policy">Policy</a>
+  </nav>
+  <span class="pill" id="net">local chain</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Let an AI agent pay through HSP.<br><span>Without trusting the agent.</span></h1>
+    <p>The vault is the payer. Its owner's limits are enforced by the token itself through EIP-1271, so a buggy, hijacked or hallucinating agent cannot spend outside policy.</p>
+  </section>
+
+  <section id="demo" class="grid">
+    <div class="card">
+      <h2>Vault <span class="muted" id="vaultAddr"></span></h2>
+      <div class="stats">
+        <div><label>Vault balance</label><b id="vaultBal">–</b><i>USDC</i></div>
+        <div><label>Seller received</label><b id="sellerBal">–</b><i>USDC</i></div>
+      </div>
+      <h3>Agent budget today</h3>
+      <div class="gauge"><div class="fill" id="gaugeFill"></div></div>
+      <div class="gaugeText"><span id="spent">0</span> of <span id="periodCap">120</span> USDC used · per-payment cap <span id="perTx">50</span></div>
+      <h3>Run a scenario</h3>
+      <div id="buttons" class="buttons"></div>
+      <button id="resetBtn" class="ghost">Reset today's counter</button>
+    </div>
+
+    <div class="card wide">
+      <h2>What happened</h2>
+      <div id="headline" class="headline">Pick a scenario on the left.</div>
+      <ol id="timeline" class="timeline"></ol>
+    </div>
+  </section>
+
+  <section id="how" class="card">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li><b>Seller agent</b> creates an HSP order (Cart Mandate) for a price.</li>
+      <li><b>Payment agent</b> asks HSP to prepare the payment with the <em>vault</em> as payer and checks every field of the EIP-712 quote.</li>
+      <li><b>Vault policy check</b>: <code>authorizePayment()</code> enforces per-payment cap, daily cap, payee allowlist, expiry and pause, and records the exact digest.</li>
+      <li><b>Agent signs</b>. HSP's gateway submits <code>transferWithAuthorization</code> to the USDC token.</li>
+      <li><b>The token asks the vault</b> (EIP-1271 <code>isValidSignature</code>). Unauthorized, tampered, revoked or paused payments are refused <u>by the token</u>.</li>
+    </ol>
+    <p class="muted">Owner panic button: <code>revokeAgent()</code> and <code>pause()</code> also kill payments that are already in flight.</p>
+  </section>
+
+  <section id="policy" class="card">
+    <h2>The owner's policy (set on-chain)</h2>
+    <table>
+      <tr><td>Per-payment cap</td><td>50 USDC</td></tr>
+      <tr><td>Daily cap</td><td>120 USDC</td></tr>
+      <tr><td>Payee allowlist</td><td>Seller Agent B only</td></tr>
+      <tr><td>Agent expiry</td><td>30 days</td></tr>
+      <tr><td>Kill switches</td><td>owner or guardian: pause, revoke; agent: renounce</td></tr>
+    </table>
+    <div class="addr" id="addrs"></div>
+  </section>
+</main>
+<footer>Local demo. The HSP gateway is simulated; the contracts and token logic are the real ones. Hackathon prototype, not audited.</footer>
+<script src="app.js"></script>
+</body>
+</html>

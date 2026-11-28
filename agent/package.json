@@ -1,0 +1,25 @@
+{
+  "name": "mandate-vault-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Payment agent + HSP client + local demo for MandateVault (HSK Chain Horizon hackathon entry)",
+  "scripts": {
+    "build:abi": "node scripts/export-abi.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "tsx demo/server.ts",
+    "hsp:probe": "tsx scripts/hsp-probe.ts",
+    "live:pay": "tsx scripts/live-pay.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
