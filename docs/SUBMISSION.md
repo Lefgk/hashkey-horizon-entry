@@ -29,7 +29,7 @@ MandateVault makes the **payer** a policy-enforcing smart contract.
 So an agent that skips the check, changes one field, or keeps going after the owner pulled the plug gets refused **by the token**. The owner can revoke or pause at any time, which also kills payments already in flight. If HSP fails after authorization the agent cancels it on-chain and the budget is refunded. Every authorization emits an event keyed to the HSP `payment_request_id`.
 
 ### How it uses HSK Chain and HSP
-* Deployed with Foundry on HSK Chain [testnet 133: 0x… ] [mainnet 177: 0x… ].
+* Foundry deploy scripts for HSK Chain testnet (133) and mainnet (177) are included (`contracts/deploy-testnet.sh`, `script/Deploy.s.sol`). The contracts are not yet deployed to a public network; the demo runs on a local chain.
 * HSP Agentic Payment flow: `get_chain_config → create_order → get_order → prepare_payment → finalize_payment → submit_payment → query_payment`, Cart Mandate and Payment Mandate (AP2 style), x402 v2 `exact` with EIP-3009.
 * HashKey Merchant REST helpers (HMAC-SHA256 signing, ES256K `merchant_authorization`, canonical cart hash, webhook verification), unit-tested against the documented examples.
 * Fork tests against the **real HSK bridged USDC (mainnet) and the HSP sandbox USDC (testnet)** prove both tokens accept a contract payer via EIP-1271.
@@ -40,16 +40,15 @@ So an agent that skips the check, changes one field, or keeps going after the ow
 * A web demo of those 8 scenarios on a local chain.
 
 ### Honest status
-Prototype, not audited. ERC-20 / EIP-3009 tokens only (USDT via Permit2 is future work). [Live HSP QA payment: done on testnet, tx link / not possible, HSP QA access pending at submission time.] The local demo uses a simulated HSP gateway that implements the same tool names and states.
+Prototype, not audited. ERC-20 / EIP-3009 tokens only (USDT via Permit2 is future work). No live HSP payment yet: the HSP QA server is IP-allowlisted and access was pending at submission time. The local demo uses a simulated HSP gateway that implements the same tool names and states.
 
 ### What's next
 Permit2 support for USDT, owner-signed payee allowlist updates (so a new seller can be approved with one signature), a Safe module version, and per-seller sub-budgets.
 
 **Links:**
-* GitHub: https://github.com/Lefgk/hashkey-horizon-entry [create first]
-* Demo video: [YouTube link]
-* Testnet vault / sample payment: [explorer link]
-* Mainnet vault: [explorer link, if deployed]
+* GitHub: https://github.com/Lefgk/hashkey-horizon-entry
+* Demo video (1:50): docs/video/mandatevault-demo.mp4 in the repo, also attached to the GitHub release `v0.1-demo`
+* Testnet / mainnet vault: not deployed yet (see Honest status)
 
 **Team:** Lefgk (solo). [Name / contact as DoraHacks asks.]
 

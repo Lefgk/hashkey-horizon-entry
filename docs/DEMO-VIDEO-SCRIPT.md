@@ -1,6 +1,6 @@
 # Demo video script (about 2:15)
 
-A silent, captioned screen capture of the local demo is already in `docs/video/demo-capture.mp4` (about 45 seconds, no audio). Use it as the picture track. Record the voice-over below on top of it, or use it as the B-roll for a fresh screen recording of `make demo`. If the live HSP QA run works (docs/LEF-STEPS.md, B), add the explorer clip at 1:30.
+The finished 1:50 walkthrough is `docs/video/mandatevault-demo.mp4`. A silent, captioned screen capture of the local demo is already in `docs/video/demo-capture.mp4` (about 45 seconds, no audio). Use it as the picture track. Record the voice-over below on top of it, or use it as the B-roll for a fresh screen recording of `make demo`. If the live HSP QA run works (docs/LEF-STEPS.md, B), add the explorer clip at 1:30.
 
 Recording tips: 1280×800 browser window, dark mode, hide bookmarks, zoom 100%. Say "USDC" not "dollars".
 
